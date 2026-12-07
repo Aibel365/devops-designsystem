@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
+import { AddRevisionIcon } from "./add-revision/AddRevisionIcon";
 import { AddIcon } from "./add/AddIcon";
 import { ArchiveIcon } from "./archive/ArchiveIcon";
 import { ArrowBackIcon } from "./arrow-back/ArrowBackIcon";
@@ -7,8 +8,10 @@ import { AttachmentIcon } from "./attachment/AttachmentIcon";
 import { BarcodeScannerIcon } from "./barcode-scanner/BarcodeScanner";
 import { CalendarMonthIcon } from "./calendar-month/CalendarMonthIcon";
 import { CameraAddPhotoIcon } from "./camera-add-photo/CameraAddPhotoIcon";
+import { CancelIcon } from "./cancel/CancelIcon";
 import { CheckboxOutlineIcon } from "./checkbox-outline/CheckboxOutlineIcon";
 import { CheckboxIcon } from "./checkbox/CheckboxIcon";
+import { CheckmarkIcon } from "./checkmark/CheckmarkIcon";
 import { ChevronDownIcon } from "./chevron-down/ChevronDownIcon";
 import { ChevronLeftIcon } from "./chevron-left/ChevronLeftIcon";
 import { ChevronRightIcon } from "./chevron-right/ChevronRightIcon";
@@ -16,6 +19,7 @@ import { ChevronUpIcon } from "./chevron-up/ChevronUpIcon";
 import { CloseIcon } from "./close/CloseIcon";
 import { CollapseSidebarRightIcon } from "./collapse-sidebar-right/CollapseSidebarRightIcon";
 import { CommentIcon } from "./comment/CommentIcon";
+import { CopiedIcon } from "./copied/CopiedIcon";
 import { CopyIcon } from "./copy/CopyIcon";
 import { EditIcon } from "./edit/EditIcon";
 import { EyeIcon } from "./eye/EyeIcon";
@@ -23,6 +27,7 @@ import { FileIcon } from "./file/FileIcon";
 import { FilterIcon } from "./filter/FilterIcon";
 import { GroupByIcon } from "./group-by/GroupByIcon";
 import { HistoryIcon } from "./history/HistoryIcon";
+import { HoldIcon } from "./hold/HoldIcon";
 import { HomeIcon } from "./home/HomeIcon";
 import { HubAppsIcon } from "./hub-apps/HubAppsIcon";
 import { ImageIcon } from "./image/ImageIcon";
@@ -36,6 +41,7 @@ import { OperationTypeIcon } from "./operation-type/OperationTypeIcon";
 import { PdfIcon } from "./pdf/PdfIcon";
 import { PersonFilledIcon } from "./person-filled/PersonFilledIcon";
 import { PersonIcon } from "./person/PersonIcon";
+import { PrintIcon } from "./print/PrintIcon";
 import { RedoIcon } from "./redo/RedoIcon";
 import { SaveIcon } from "./save/SaveIcon";
 import { SearchIcon } from "./search/SearchIcon";
@@ -62,14 +68,15 @@ export const Common: StoryObj = {
     },
     render: (args) => (
         <div className="ads:flex ads:flex-wrap ads:gap-2">
-            <AddIcon {...args} /> <ArchiveIcon {...args} /> <ArrowBackIcon {...args} /> <ArrowForwardIcon {...args} /> <AttachmentIcon {...args} />
-            <BarcodeScannerIcon {...args} /> <CalendarMonthIcon {...args} /> <CameraAddPhotoIcon {...args} /> <CheckboxOutlineIcon {...args} /> <CheckboxIcon {...args} />
-            <ChevronDownIcon {...args} /> <ChevronLeftIcon {...args} /> <ChevronRightIcon {...args} /> <ChevronUpIcon {...args} /> <CloseIcon {...args} /> <CollapseSidebarRightIcon {...args} /> <CommentIcon {...args} /> <CopyIcon {...args} />{" "}
+            <AddIcon {...args} /> <AddRevisionIcon {...args} /> <ArchiveIcon {...args} /> <ArrowBackIcon {...args} /> <ArrowForwardIcon {...args} /> <AttachmentIcon {...args} />
+            <BarcodeScannerIcon {...args} /> <CalendarMonthIcon {...args} /> <CameraAddPhotoIcon {...args} /> <CancelIcon {...args} /> <CheckboxOutlineIcon {...args} /> <CheckboxIcon {...args} />
+            <CheckmarkIcon {...args} /> <ChevronDownIcon {...args} /> <ChevronLeftIcon {...args} /> <ChevronRightIcon {...args} /> <ChevronUpIcon {...args} /> <CloseIcon {...args} /> <CollapseSidebarRightIcon {...args} /> <CommentIcon {...args} />{" "}
+            <CopiedIcon {...args} /> <CopyIcon {...args} />
             <EditIcon {...args} /> <EyeIcon {...args} />
-            <FileIcon {...args} /> <FilterIcon {...args} /> <GroupByIcon {...args} /> <HistoryIcon {...args} /> <HomeIcon {...args} />
+            <FileIcon {...args} /> <FilterIcon {...args} /> <GroupByIcon {...args} /> <HistoryIcon {...args} /> <HoldIcon {...args} /> <HomeIcon {...args} />
             <HubAppsIcon {...args} /> <ImageIcon {...args} /> <InfoFilledIcon {...args} /> <InfoIcon {...args} /> <LanguageIcon {...args} />
             <LinkUrlIcon {...args} /> <LogoutIcon {...args} /> <MoreIcon {...args} /> <OperationTypeIcon {...args} /> <PdfIcon {...args} />
-            <PersonFilledIcon {...args} /> <PersonIcon {...args} /> <RedoIcon {...args} /> <SaveIcon {...args} /> <SearchIcon {...args} />
+            <PersonFilledIcon {...args} /> <PersonIcon {...args} /> <PrintIcon {...args} /> <RedoIcon {...args} /> <SaveIcon {...args} /> <SearchIcon {...args} />
             <SettingsIcon {...args} /> <SortIcon {...args} /> <TemplateIcon {...args} /> <TrashIcon {...args} /> <UndoIcon {...args} /> <UploadFileIcon {...args} /> <WorkPrepIcon {...args} /> <WorkTeamIcon {...args} />
         </div>
     )
