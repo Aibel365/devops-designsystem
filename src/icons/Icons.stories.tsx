@@ -43,6 +43,7 @@ import { PersonFilledIcon } from "./person-filled/PersonFilledIcon";
 import { PersonIcon } from "./person/PersonIcon";
 import { PrintIcon } from "./print/PrintIcon";
 import { RedoIcon } from "./redo/RedoIcon";
+import { ResumeIcon } from "./resume/ResumeIcon";
 import { SaveIcon } from "./save/SaveIcon";
 import { SearchIcon } from "./search/SearchIcon";
 import { SettingsIcon } from "./settings/SettingsIcon";
@@ -76,7 +77,7 @@ export const Common: StoryObj = {
             <FileIcon {...args} /> <FilterIcon {...args} /> <GroupByIcon {...args} /> <HistoryIcon {...args} /> <HoldIcon {...args} /> <HomeIcon {...args} />
             <HubAppsIcon {...args} /> <ImageIcon {...args} /> <InfoFilledIcon {...args} /> <InfoIcon {...args} /> <LanguageIcon {...args} />
             <LinkUrlIcon {...args} /> <LogoutIcon {...args} /> <MoreIcon {...args} /> <OperationTypeIcon {...args} /> <PdfIcon {...args} />
-            <PersonFilledIcon {...args} /> <PersonIcon {...args} /> <PrintIcon {...args} /> <RedoIcon {...args} /> <SaveIcon {...args} /> <SearchIcon {...args} />
+            <PersonFilledIcon {...args} /> <PersonIcon {...args} /> <PrintIcon {...args} /> <RedoIcon {...args} /> <ResumeIcon {...args} /> <SaveIcon {...args} /> <SearchIcon {...args} />
             <SettingsIcon {...args} /> <SortIcon {...args} /> <TemplateIcon {...args} /> <TrashIcon {...args} /> <UndoIcon {...args} /> <UploadFileIcon {...args} /> <WorkPrepIcon {...args} /> <WorkTeamIcon {...args} />
         </div>
     )
