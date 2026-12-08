@@ -42,6 +42,7 @@ export { PersonFilledIcon } from "./person-filled/PersonFilledIcon";
 export { PersonIcon } from "./person/PersonIcon";
 export { PrintIcon } from "./print/PrintIcon";
 export { RedoIcon } from "./redo/RedoIcon";
+export { ResumeIcon } from "./resume/ResumeIcon";
 export { SaveIcon } from "./save/SaveIcon";
 export { SearchIcon } from "./search/SearchIcon";
 export { SettingsIcon } from "./settings/SettingsIcon";
