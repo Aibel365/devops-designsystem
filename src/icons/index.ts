@@ -24,6 +24,7 @@ export { EditIcon } from "./edit/EditIcon";
 export { EyeIcon } from "./eye/EyeIcon";
 export { FileIcon } from "./file/FileIcon";
 export { FilterIcon } from "./filter/FilterIcon";
+export { FrameIcon } from "./frame/FrameIcon";
 export { GroupByIcon } from "./group-by/GroupByIcon";
 export { HistoryIcon } from "./history/HistoryIcon";
 export { HoldIcon } from "./hold/HoldIcon";
