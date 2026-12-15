@@ -25,6 +25,7 @@ import { EditIcon } from "./edit/EditIcon";
 import { EyeIcon } from "./eye/EyeIcon";
 import { FileIcon } from "./file/FileIcon";
 import { FilterIcon } from "./filter/FilterIcon";
+import { FrameIcon } from "./frame/FrameIcon";
 import { GroupByIcon } from "./group-by/GroupByIcon";
 import { HistoryIcon } from "./history/HistoryIcon";
 import { HoldIcon } from "./hold/HoldIcon";
@@ -74,7 +75,7 @@ export const Common: StoryObj = {
             <CheckmarkIcon {...args} /> <ChevronDownIcon {...args} /> <ChevronLeftIcon {...args} /> <ChevronRightIcon {...args} /> <ChevronUpIcon {...args} /> <CloseIcon {...args} /> <CollapseSidebarRightIcon {...args} /> <CommentIcon {...args} />{" "}
             <CopiedIcon {...args} /> <CopyIcon {...args} />
             <EditIcon {...args} /> <EyeIcon {...args} />
-            <FileIcon {...args} /> <FilterIcon {...args} /> <GroupByIcon {...args} /> <HistoryIcon {...args} /> <HoldIcon {...args} /> <HomeIcon {...args} />
+            <FileIcon {...args} /> <FilterIcon {...args} /> <FrameIcon {...args} /> <GroupByIcon {...args} /> <HistoryIcon {...args} /> <HoldIcon {...args} /> <HomeIcon {...args} />
             <HubAppsIcon {...args} /> <ImageIcon {...args} /> <InfoFilledIcon {...args} /> <InfoIcon {...args} /> <LanguageIcon {...args} />
             <LinkUrlIcon {...args} /> <LogoutIcon {...args} /> <MoreIcon {...args} /> <OperationTypeIcon {...args} /> <PdfIcon {...args} />
             <PersonFilledIcon {...args} /> <PersonIcon {...args} /> <PrintIcon {...args} /> <RedoIcon {...args} /> <ResumeIcon {...args} /> <SaveIcon {...args} /> <SearchIcon {...args} />
