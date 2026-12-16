@@ -39,7 +39,7 @@
   ],
   "sideEffects": false,
   "scripts": {
-    "start": "storybook dev -p 6006",
+    "start": "storybook dev -p 6006 --open",
     "clean": "rimraf dist storybook-static",
     "build": "tsc -b && vite build && npm run build:themes",
     "build:themes": "npx @digdir/designsystemet@latest",
