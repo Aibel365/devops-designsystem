@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { SortIcon } from "./SortIcon";
 
-const meta: Meta<typeof SortIcon> = {
+const meta = preview.meta({
     title: "Icons/SortIcon",
     component: SortIcon
-};
+});
 
-type Story = StoryObj<typeof SortIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { AddRevisionIcon } from "./add-revision/AddRevisionIcon";
 import { AddIcon } from "./add/AddIcon";
 import { ArchiveIcon } from "./archive/ArchiveIcon";
@@ -59,12 +59,12 @@ import { UploadFileIcon } from "./upload-file/UploadFileIcon";
 import { WorkPrepIcon } from "./work-prep/WorkPrepIcon";
 import { WorkTeamIcon } from "./work-team/WorkTeamIcon";
 
-const meta: Meta = {
+const meta = preview.meta({
     title: "Icons/Overview",
     tags: ["!autodocs"]
-};
+});
 
-export const Common: StoryObj = {
+export const Common = meta.story({
     args: {
         className: "ads:size-6"
     },
@@ -82,9 +82,9 @@ export const Common: StoryObj = {
             <SettingsIcon {...args} /> <SortIcon {...args} /> <TemplateIcon {...args} /> <TrashIcon {...args} /> <UndoIcon {...args} /> <UploadFileIcon {...args} /> <WorkPrepIcon {...args} /> <WorkTeamIcon {...args} />
         </div>
     )
-};
+});
 
-export const Status: StoryObj = {
+export const Status = meta.story({
     render: () => (
         <div className="ads:flex ads:flex-wrap ads:gap-2">
             <CompletedStatusIcon className="ads:text-success-base-default" />
@@ -92,6 +92,4 @@ export const Status: StoryObj = {
             <WarningStatusIcon className=" ads:text-warning-base-default" />
         </div>
     )
-};
-
-export default meta;
+});

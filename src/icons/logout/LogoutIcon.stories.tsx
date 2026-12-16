@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { LogoutIcon } from "./LogoutIcon";
 
-const meta: Meta<typeof LogoutIcon> = {
+const meta = preview.meta({
     title: "Icons/LogoutIcon",
     component: LogoutIcon
-};
+});
 
-type Story = StoryObj<typeof LogoutIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

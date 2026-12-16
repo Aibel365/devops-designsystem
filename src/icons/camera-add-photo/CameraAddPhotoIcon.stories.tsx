@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { CameraAddPhotoIcon } from "./CameraAddPhotoIcon";
 
-const meta: Meta<typeof CameraAddPhotoIcon> = {
+const meta = preview.meta({
     title: "Icons/CameraAddPhotoIcon",
     component: CameraAddPhotoIcon
-};
+});
 
-type Story = StoryObj<typeof CameraAddPhotoIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

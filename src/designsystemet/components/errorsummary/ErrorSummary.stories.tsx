@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { ErrorSummary } from "./ErrorSummary";
 
 ErrorSummary.displayName = "ErrorSummary";
 
-const meta: Meta<typeof ErrorSummary> = {
+const meta = preview.meta({
     title: "Designsystemet/ErrorSummary",
     component: ErrorSummary,
     args: {
@@ -33,10 +33,6 @@ const meta: Meta<typeof ErrorSummary> = {
             table: { disable: true }
         }
     }
-};
+});
 
-type Story = StoryObj<typeof ErrorSummary>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

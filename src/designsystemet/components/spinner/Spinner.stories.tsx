@@ -1,22 +1,19 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Spinner } from "./Spinner";
 
 Spinner.displayName = "Spinner";
 
-const meta: Meta<typeof Spinner> = {
+const meta = preview.meta({
     title: "Designsystemet/Spinner",
     component: Spinner,
     args: {
+        "aria-label": "Loading",
         "data-size": "md"
     },
     argTypes: {
         "data-size": { control: { type: "radio" }, options: ["2xs", "xs", "sm", "md", "lg", "xl"] }
     }
-};
+});
 
-type Story = StoryObj<typeof Spinner>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Fieldset } from "./Fieldset";
 import { Radio } from "../radio/Radio";
@@ -6,7 +6,7 @@ import { Radio } from "../radio/Radio";
 Fieldset.displayName = "Fieldset";
 Radio.displayName = "Radio";
 
-const meta: Meta<typeof Fieldset> = {
+const meta = preview.meta({
     title: "Designsystemet/Fieldset",
     component: Fieldset,
     argTypes: {
@@ -15,11 +15,9 @@ const meta: Meta<typeof Fieldset> = {
             table: { disable: true }
         }
     }
-};
+});
 
-type Story = StoryObj<typeof Fieldset>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         children: (
             <Fieldset>
@@ -43,6 +41,4 @@ export const Default: Story = {
             </Fieldset>
         )
     }
-};
-
-export default meta;
+});

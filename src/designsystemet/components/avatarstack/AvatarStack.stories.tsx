@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import type { CSSProperties } from "react";
 import { Avatar } from "../avatar/Avatar";
 import { AvatarStack } from "./AvatarStack";
@@ -16,7 +16,7 @@ const avatars = (
         </li>
     </>
 );
-const meta: Meta<typeof AvatarStack> = {
+const meta = preview.meta({
     title: "Designsystemet/AvatarStack",
     component: AvatarStack,
     args: { children: avatars, expandable: undefined },
@@ -24,26 +24,22 @@ const meta: Meta<typeof AvatarStack> = {
         children: { control: false, table: { disable: true } },
         expandable: { control: { type: "radio" }, options: [undefined, "fixed", false, true] }
     }
-};
+});
 
-type Story = StoryObj<typeof meta>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const SmallSize: Story = {
+export const SmallSize = meta.story({
     args: { style: { "--dsc-avatar-stack-size": "2rem" } as CSSProperties }
-};
+});
 
-export const WithGap: Story = {
+export const WithGap = meta.story({
     args: { style: { "--dsc-avatar-stack-gap": "0.5rem" } as CSSProperties }
-};
+});
 
-export const HighOverlap: Story = {
+export const HighOverlap = meta.story({
     args: { style: { "--dsc-avatar-stack-overlap": "32px" } as CSSProperties }
-};
+});
 
-export const Expandable: Story = {
+export const Expandable = meta.story({
     args: { expandable: true }
-};
-
-export default meta;
+});

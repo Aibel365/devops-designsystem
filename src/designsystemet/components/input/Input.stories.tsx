@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Input } from "./Input";
 
-const meta: Meta<typeof Input> = {
+const meta = preview.meta({
     title: "Designsystemet/Input",
     component: Input,
     args: {
@@ -23,28 +23,24 @@ const meta: Meta<typeof Input> = {
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] },
         size: { control: { type: "number" }, description: "Adjusts the width of the component" }
     }
-};
+});
 
-type Story = StoryObj<typeof Input>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
     args: {
         readOnly: true
     }
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
     args: {
         disabled: true
     }
-};
+});
 
-export const Date: Story = {
+export const Date = meta.story({
     args: {
         type: "date"
     }
-};
-
-export default meta;
+});

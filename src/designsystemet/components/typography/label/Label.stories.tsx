@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Label } from "./Label";
 
-const meta: Meta<typeof Label> = {
+const meta = preview.meta({
     title: "Designsystemet/Typography/Label",
     component: Label,
     args: {
@@ -16,10 +16,6 @@ const meta: Meta<typeof Label> = {
         asChild: { control: { type: "boolean" }, options: [true, false] },
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] }
     }
-};
+});
 
-type Story = StoryObj<typeof Label>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { CloseIcon } from "./CloseIcon";
 
-const meta: Meta<typeof CloseIcon> = {
+const meta = preview.meta({
     title: "Icons/CloseIcon",
     component: CloseIcon
-};
+});
 
-type Story = StoryObj<typeof CloseIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

@@ -1,15 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { List, ListItem } from "./List";
 
-const meta: Meta<typeof ListItem> = {
+const meta = preview.meta({
     title: "Designsystemet/List",
     component: ListItem
-};
+});
 
-type Story = StoryObj<typeof ListItem>;
-
-export const Default: Story = {
+export const Default = meta.story({
     render: () => (
         <List.Unordered>
             <List.Item>First item</List.Item>
@@ -17,9 +15,9 @@ export const Default: Story = {
             <List.Item>Third item</List.Item>
         </List.Unordered>
     )
-};
+});
 
-export const Unordered: Story = {
+export const Unordered = meta.story({
     render: () => (
         <List.Unordered>
             <List.Item>First item</List.Item>
@@ -27,9 +25,9 @@ export const Unordered: Story = {
             <List.Item>Third item</List.Item>
         </List.Unordered>
     )
-};
+});
 
-export const Ordered: Story = {
+export const Ordered = meta.story({
     render: () => (
         <List.Ordered>
             <List.Item>First item</List.Item>
@@ -37,9 +35,9 @@ export const Ordered: Story = {
             <List.Item>Third item</List.Item>
         </List.Ordered>
     )
-};
+});
 
-export const Nested: Story = {
+export const Nested = meta.story({
     render: () => (
         <List.Ordered>
             <List.Item>First item</List.Item>
@@ -49,6 +47,4 @@ export const Nested: Story = {
             </List.Unordered>
         </List.Ordered>
     )
-};
-
-export default meta;
+});

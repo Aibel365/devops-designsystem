@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Tag } from "./Tag";
 
 Tag.displayName = "Tag";
 
-const meta: Meta<typeof Tag> = {
+const meta = preview.meta({
     title: "Designsystemet/Tag",
     component: Tag,
     args: {
@@ -18,16 +18,12 @@ const meta: Meta<typeof Tag> = {
         "data-color": { control: { type: "radio" }, options: ["aibel-blue", "aibel-bright-blue", "aibel-green", "aibel-neutral"] },
         children: { control: { type: "text" } }
     }
-};
+});
 
-type Story = StoryObj<typeof Tag>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const Outline: Story = {
+export const Outline = meta.story({
     args: {
         variant: "outline"
     }
-};
-
-export default meta;
+});

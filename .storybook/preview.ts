@@ -1,8 +1,12 @@
-import type { Preview } from "@storybook/react-vite";
+import { definePreview } from "@storybook/react-vite";
+import addonA11y from "@storybook/addon-a11y";
+import addonDocs from "@storybook/addon-docs";
 import "../src/fonts/fonts.css";
 import "../src/tailwind-entry.css";
 
-const preview: Preview = {
+export default definePreview({
+    addons: [addonA11y(), addonDocs()],
+    tags: ["autodocs"],
     parameters: {
         controls: {
             matchers: {
@@ -16,23 +20,6 @@ const preview: Preview = {
             // 'error' - fail CI on a11y violations
             // 'off' - skip a11y checks entirely
             test: "todo"
-        },
-
-        options: {
-            storySort: {
-                order: [
-                    "Introduction",
-                    "Demo",
-                    "Foundations",
-                    "Designsystemet",
-                    "Icons",
-                    "Components",
-                    "*" // everything else
-                ]
-            }
         }
     }
-};
-
-export default preview;
-export const tags = ["autodocs"];
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Dialog } from "./Dialog";
 import { Heading } from "../typography/heading/Heading";
@@ -8,7 +8,7 @@ Dialog.displayName = "Dialog";
 Heading.displayName = "Heading";
 Paragraph.displayName = "Paragraph";
 
-const meta: Meta<typeof Dialog> = {
+const meta = preview.meta({
     title: "Designsystemet/Dialog",
     component: Dialog,
     args: {
@@ -32,11 +32,9 @@ const meta: Meta<typeof Dialog> = {
             table: { disable: true }
         }
     }
-};
+});
 
-type Story = StoryObj<typeof Dialog>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         "data-size": "md",
         open: false,
@@ -50,9 +48,9 @@ export const Default: Story = {
             <Dialog {...args}>Dialog content</Dialog>
         </Dialog.TriggerContext>
     )
-};
+});
 
-export const ClosedByAny: Story = {
+export const ClosedByAny = meta.story({
     args: {
         closedby: "any"
     },
@@ -62,9 +60,9 @@ export const ClosedByAny: Story = {
             <Dialog {...args}>Dialog content</Dialog>
         </Dialog.TriggerContext>
     )
-};
+});
 
-export const WithTitleAndDividers: Story = {
+export const WithTitleAndDividers = meta.story({
     args: {
         closedby: "any"
     },
@@ -82,6 +80,4 @@ export const WithTitleAndDividers: Story = {
             </Dialog>
         </Dialog.TriggerContext>
     )
-};
-
-export default meta;
+});

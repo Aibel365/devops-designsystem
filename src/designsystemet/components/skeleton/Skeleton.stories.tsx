@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Skeleton } from "./Skeleton";
 
 Skeleton.displayName = "Skeleton";
 
-const meta: Meta<typeof Skeleton> = {
+const meta = preview.meta({
     title: "Designsystemet/Skeleton",
     component: Skeleton,
     args: {
@@ -15,17 +15,13 @@ const meta: Meta<typeof Skeleton> = {
         height: { control: { type: "number" } },
         variant: { control: { type: "radio" }, options: ["circle", "rectangle", "text"] }
     }
-};
+});
 
-type Story = StoryObj<typeof Skeleton>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const CircleVariant: Story = {
+export const CircleVariant = meta.story({
     args: { width: 200, height: 100, variant: "circle" }
-};
-export const TextVariant: Story = {
+});
+export const TextVariant = meta.story({
     args: { width: 50, height: 100, variant: "text" }
-};
-
-export default meta;
+});

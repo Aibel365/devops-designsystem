@@ -1,14 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { UploadFileIcon } from "./UploadFileIcon";
 
-const meta: Meta<typeof UploadFileIcon> = {
+const meta = preview.meta({
     title: "Icons/UploadFileIcon",
     component: UploadFileIcon
-};
+});
 
-type Story = StoryObj<typeof UploadFileIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

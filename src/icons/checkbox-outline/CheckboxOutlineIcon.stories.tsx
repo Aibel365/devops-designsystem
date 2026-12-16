@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { CheckboxOutlineIcon } from "./CheckboxOutlineIcon";
 
-const meta: Meta<typeof CheckboxOutlineIcon> = {
+const meta = preview.meta({
     title: "Icons/CheckboxOutlineIcon",
     component: CheckboxOutlineIcon
-};
+});
 
-type Story = StoryObj<typeof CheckboxOutlineIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

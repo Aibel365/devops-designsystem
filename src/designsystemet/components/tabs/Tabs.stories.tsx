@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Tabs } from "./Tabs";
 
 Tabs.displayName = "Tabs";
 
-const meta: Meta<typeof Tabs> = {
+const meta = preview.meta({
     title: "Designsystemet/Tabs",
     component: Tabs,
     args: {
@@ -32,16 +32,12 @@ const meta: Meta<typeof Tabs> = {
         value: { control: false },
         onChange: { control: false }
     }
-};
+});
 
-type Story = StoryObj<typeof Tabs>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const Controlled: Story = {
+export const Controlled = meta.story({
     args: {
         value: "value1"
     }
-};
-
-export default meta;
+});

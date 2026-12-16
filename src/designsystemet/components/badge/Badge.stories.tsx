@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Badge } from "./Badge";
 
 Badge.displayName = "Badge";
 
-const meta: Meta<typeof Badge> = {
+const meta = preview.meta({
     title: "Designsystemet/Badge",
     component: Badge,
     args: {
@@ -19,43 +19,39 @@ const meta: Meta<typeof Badge> = {
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] },
         variant: { control: { type: "radio" }, options: ["base", "tinted"] }
     }
-};
+});
 
-type Story = StoryObj<typeof Badge>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         count: 15,
         maxCount: 9
     }
-};
+});
 
-export const VariantTinted: Story = {
+export const VariantTinted = meta.story({
     args: {
         count: 15,
         maxCount: 9,
         variant: "tinted"
     }
-};
+});
 
-export const SizeLarge: Story = {
+export const SizeLarge = meta.story({
     args: {
         count: 15,
         maxCount: 9,
         "data-size": "lg"
     }
-};
+});
 
-export const Color: Story = {
+export const Color = meta.story({
     args: {
         count: 9,
         maxCount: 15,
         "data-color": "aibel-neutral"
     }
-};
+});
 
-export const Dot: Story = {
+export const Dot = meta.story({
     args: {}
-};
-
-export default meta;
+});

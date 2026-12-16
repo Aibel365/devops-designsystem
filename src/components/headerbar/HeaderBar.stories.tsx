@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Button } from "../../designsystemet/components";
 import { LanguageIcon, SearchIcon } from "../../icons";
 import { HeaderBar } from "./HeaderBar";
@@ -15,7 +15,7 @@ const linkCallback = (link: string) => {
     alert("Clicked a link with link text " + link);
 };
 
-const meta: Meta<typeof HeaderBar> = {
+const meta = preview.meta({
     title: "Components/HeaderBar",
     component: HeaderBar,
     args: {
@@ -31,29 +31,27 @@ const meta: Meta<typeof HeaderBar> = {
         userEmail: { control: "text" },
         userImage: { control: false }
     }
-};
+});
 
-type Story = StoryObj<typeof HeaderBar>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         handleSwitchAccount: handleSwitchAccount,
         handleLogout: handleLogout
     }
-};
+});
 
-export const WithCallbackInsteadOfHref: Story = {
+export const WithCallbackInsteadOfHref = meta.story({
     args: {
-        ...Default.args,
+        ...Default.input.args,
         titleLink: undefined,
         logoLink: undefined,
         linkCallback: linkCallback
     }
-};
+});
 
-export const WithCustomMenuContent: Story = {
+export const WithCustomMenuContent = meta.story({
     args: {
-        ...Default.args,
+        ...Default.input.args,
         children: <p>Custom content</p>,
         customMenuContent: [
             {
@@ -73,12 +71,11 @@ export const WithCustomMenuContent: Story = {
             }
         ]
     }
-};
+});
 
-export const WithSubheader: Story = {
+export const WithSubheader = meta.story({
     args: {
-        ...Default.args,
+        ...Default.input.args,
         subHeaderProps: { centerContent: "Subheader", projectNumber: "1234" }
     }
-};
-export default meta;
+});

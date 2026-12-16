@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { AddIcon } from "../../../icons";
 import { Paragraph } from "../typography";
 import { Link } from "./Link";
 
-const meta: Meta<typeof Link> = {
+const meta = preview.meta({
     title: "Designsystemet/Link",
     component: Link,
     args: {
@@ -18,20 +18,18 @@ const meta: Meta<typeof Link> = {
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] },
         "data-color": { control: { type: "radio" }, options: ["aibel-blue", "aibel-bright-blue", "aibel-green", "aibel-neutral"] }
     }
-};
+});
 
-type Story = StoryObj<typeof Link>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const InText: Story = {
+export const InText = meta.story({
     render: () => (
         <Paragraph>
             Check out our website at <Link href="https://designsystemet.no/?=794">www.Aibel.no</Link>.
         </Paragraph>
     )
-};
-export const WithIcon: Story = {
+});
+export const WithIcon = meta.story({
     args: {
         children: (
             <>
@@ -39,9 +37,9 @@ export const WithIcon: Story = {
             </>
         )
     }
-};
+});
 
-export const MultipleIcons: Story = {
+export const MultipleIcons = meta.story({
     args: {
         children: (
             <>
@@ -49,6 +47,4 @@ export const MultipleIcons: Story = {
             </>
         )
     }
-};
-
-export default meta;
+});

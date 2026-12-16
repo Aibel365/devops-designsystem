@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Card } from "../card/Card";
 import { Details } from "./Details";
 
 Details.displayName = "Details";
 
-const meta: Meta<typeof Details> = {
+const meta = preview.meta({
     title: "Designsystemet/Details",
     component: Details,
     args: {
@@ -29,13 +29,11 @@ const meta: Meta<typeof Details> = {
             table: { disable: true }
         }
     }
-};
+});
 
-type Story = StoryObj<typeof Details>;
+export const Default = meta.story({});
 
-export const Default: Story = {};
-
-export const TintedAndInCard: Story = {
+export const TintedAndInCard = meta.story({
     render: () => (
         <Card>
             <Details variant="tinted">
@@ -44,9 +42,9 @@ export const TintedAndInCard: Story = {
             </Details>
         </Card>
     )
-};
+});
 
-export const DefaultOpen: Story = {
+export const DefaultOpen = meta.story({
     args: {
         children: (
             <>
@@ -56,6 +54,4 @@ export const DefaultOpen: Story = {
         ),
         defaultOpen: true
     }
-};
-
-export default meta;
+});

@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { LanguageIcon } from "./LanguageIcon";
 
-const meta: Meta<typeof LanguageIcon> = {
+const meta = preview.meta({
     title: "Icons/LanguageIcon",
     component: LanguageIcon
-};
+});
 
-type Story = StoryObj<typeof LanguageIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

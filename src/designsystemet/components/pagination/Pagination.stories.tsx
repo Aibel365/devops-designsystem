@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Pagination } from "./Pagination";
 
 Pagination.displayName = "Pagination";
 
-const meta: Meta<typeof Pagination> = {
+const meta = preview.meta({
     title: "Designsystemet/Pagination",
     component: Pagination,
     args: {
@@ -17,11 +17,9 @@ const meta: Meta<typeof Pagination> = {
         "data-color": { control: { type: "radio" }, options: ["aibel-blue", "aibel-bright-blue", "aibel-green", "aibel-neutral"] },
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] }
     }
-};
+});
 
-type Story = StoryObj<typeof Pagination>;
-
-export const Default: Story = {
+export const Default = meta.story({
     render: (args) => (
         <Pagination {...args}>
             <Pagination.List>
@@ -83,6 +81,4 @@ export const Default: Story = {
             </Pagination.List>
         </Pagination>
     )
-};
-
-export default meta;
+});

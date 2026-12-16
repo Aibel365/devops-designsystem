@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { ValidationMessage } from "./ValidationMessage";
 
-const meta: Meta<typeof ValidationMessage> = {
+const meta = preview.meta({
     title: "Designsystemet/Typography/ValidationMessage",
     component: ValidationMessage,
     args: {
@@ -14,13 +14,11 @@ const meta: Meta<typeof ValidationMessage> = {
         "data-color": { control: { type: "radio" }, options: ["info", "success", "warning", "danger"] },
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] }
     }
-};
+});
 
-type Story = StoryObj<typeof ValidationMessage>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const AllTypes: Story = {
+export const AllTypes = meta.story({
     render: () => (
         <div style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
             <ValidationMessage data-color="info">This is an informational message.</ValidationMessage>
@@ -29,6 +27,4 @@ export const AllTypes: Story = {
             <ValidationMessage data-color="danger">This is an error message.</ValidationMessage>
         </div>
     )
-};
-
-export default meta;
+});

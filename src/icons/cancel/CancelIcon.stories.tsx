@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { CancelIcon } from "./CancelIcon";
 
-const meta: Meta<typeof CancelIcon> = {
+const meta = preview.meta({
     title: "Icons/CancelIcon",
     component: CancelIcon
-};
+});
 
-type Story = StoryObj<typeof CancelIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

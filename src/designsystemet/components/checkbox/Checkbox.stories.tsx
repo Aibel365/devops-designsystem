@@ -1,13 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Checkbox } from "./Checkbox";
 
 Checkbox.displayName = "Checkbox";
 
-const meta: Meta<typeof Checkbox> = {
+const meta = preview.meta({
     title: "Designsystemet/Checkbox",
     component: Checkbox,
     args: {
+        "aria-label": "Checkbox",
         disabled: false,
         readOnly: false,
         "data-indeterminate": false,
@@ -35,18 +36,14 @@ const meta: Meta<typeof Checkbox> = {
             options: ["start", "end"]
         }
     }
-};
+});
 
-type Story = StoryObj<typeof Checkbox>;
+export const Default = meta.story();
 
-export const Default: Story = {};
+export const ReadOnly = meta.story({ args: { readOnly: true, checked: true, description: "Description" } });
 
-export const ReadOnly: Story = { args: { readOnly: true, checked: true, description: "Description" } };
+export const Disabled = meta.story({ args: { disabled: true, description: "Description" } });
 
-export const Disabled: Story = { args: { disabled: true, description: "Description" } };
+export const Error = meta.story({ args: { error: "This field is required", description: "Description" } });
 
-export const Error: Story = { args: { error: "This field is required", description: "Description" } };
-
-export const Indeterminate: Story = { args: { checked: true, "data-indeterminate": true, description: "Description" } };
-
-export default meta;
+export const Indeterminate = meta.story({ args: { checked: true, "data-indeterminate": true, description: "Description" } });

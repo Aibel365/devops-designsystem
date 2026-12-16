@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Select } from "./Select";
 import { Field } from "../field/Field";
@@ -10,7 +10,7 @@ Field.displayName = "Field";
 Label.displayName = "Label";
 ValidationMessage.displayName = "ValidationMessage";
 
-const meta: Meta<typeof Select> = {
+const meta = preview.meta({
     title: "Designsystemet/Select",
     component: Select,
     args: {
@@ -44,11 +44,9 @@ const meta: Meta<typeof Select> = {
         width: { control: { type: "radio" }, options: ["auto", "full"] },
         readOnly: { control: "boolean" }
     }
-};
+});
 
-type Story = StoryObj<typeof Select>;
-
-export const Default: Story = {
+export const Default = meta.story({
     render: (args) => {
         const { children, ...restArgs } = args;
         return (
@@ -58,9 +56,9 @@ export const Default: Story = {
             </Field>
         );
     }
-};
+});
 
-export const WithEmptyDefaultValue: Story = {
+export const WithEmptyDefaultValue = meta.story({
     args: {
         defaultValue: ""
     },
@@ -73,9 +71,9 @@ export const WithEmptyDefaultValue: Story = {
             </Field>
         );
     }
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
     args: {
         disabled: true
     },
@@ -88,9 +86,9 @@ export const Disabled: Story = {
             </Field>
         );
     }
-};
+});
 
-export const WithError: Story = {
+export const WithError = meta.story({
     args: {
         "aria-invalid": true
     },
@@ -104,9 +102,9 @@ export const WithError: Story = {
             </Field>
         );
     }
-};
+});
 
-export const WithOptGroup: Story = {
+export const WithOptGroup = meta.story({
     args: {
         children: (
             <>
@@ -134,9 +132,9 @@ export const WithOptGroup: Story = {
             </Field>
         );
     }
-};
+});
 
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
     args: {
         readOnly: true
     },
@@ -149,6 +147,4 @@ export const ReadOnly: Story = {
             </Field>
         );
     }
-};
-
-export default meta;
+});

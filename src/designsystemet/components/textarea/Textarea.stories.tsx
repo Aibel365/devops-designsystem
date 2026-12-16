@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Textarea } from "./Textarea";
 
 Textarea.displayName = "Textarea";
 
-const meta: Meta<typeof Textarea> = {
+const meta = preview.meta({
     title: "Designsystemet/Textarea",
     component: Textarea,
     args: {
@@ -20,14 +20,10 @@ const meta: Meta<typeof Textarea> = {
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] },
         className: { control: false, table: { disable: true } }
     }
-};
+});
 
-type Story = StoryObj<typeof Textarea>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         className: "ads:w-full"
     }
-};
-
-export default meta;
+});

@@ -1,5 +1,5 @@
 import { Alert, Button, Divider, Field, Heading, Label, Paragraph } from "@digdir/designsystemet-react";
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { useState } from "react";
 import { Dialog } from "../../designsystemet/components/dialog/Dialog";
 import { EXPERIMENTAL_FileUpload } from "../../designsystemet/components/file-upload/FileUpload";
@@ -20,13 +20,11 @@ Paragraph.displayName = "Paragraph";
 Dialog.displayName = "Dialog";
 Textarea.displayName = "Textarea";
 
-const meta: Meta<typeof FileList> = {
+const meta = preview.meta({
     title: "Components/FileList",
     component: FileList,
     tags: ["autodocs"]
-};
-
-type Story = StoryObj<typeof FileList>;
+});
 
 const richMockFiles: AibelFile[] = [
     {
@@ -90,25 +88,25 @@ const filesWithNullValues: AibelFile[] = [
     }
 ];
 
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         files: richMockFiles
     }
-};
+});
 
-export const WithNullValues: Story = {
+export const WithNullValues = meta.story({
     args: {
         files: filesWithNullValues
     }
-};
+});
 
-export const MixedData: Story = {
+export const MixedData = meta.story({
     args: {
         files: [...richMockFiles.slice(0, 3), ...filesWithNullValues]
     }
-};
+});
 
-export const WithFileUpload: Story = {
+export const WithFileUpload = meta.story({
     args: {
         files: richMockFiles,
         children: (
@@ -123,9 +121,9 @@ export const WithFileUpload: Story = {
             </Field>
         )
     }
-};
+});
 
-export const WithSimpleUploadButton: Story = {
+export const WithSimpleUploadButton = meta.story({
     args: {
         files: richMockFiles,
         children: (
@@ -135,9 +133,9 @@ export const WithSimpleUploadButton: Story = {
             </Button>
         )
     }
-};
+});
 
-export const DescriptionDialogOnClick: Story = {
+export const DescriptionDialogOnClick = meta.story({
     args: {
         files: richMockFiles,
         children: (
@@ -193,9 +191,9 @@ export const DescriptionDialogOnClick: Story = {
             </>
         );
     }
-};
+});
 
-export const WithAllEventHandlers: Story = {
+export const WithAllEventHandlers = meta.story({
     args: {
         files: richMockFiles,
         children: (
@@ -303,6 +301,4 @@ export const WithAllEventHandlers: Story = {
             </>
         );
     }
-};
-
-export default meta;
+});

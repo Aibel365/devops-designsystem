@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Search } from "./Search";
 import { Field } from "../field/Field";
@@ -8,7 +8,7 @@ Search.displayName = "Search";
 Field.displayName = "Field";
 Label.displayName = "Label";
 
-const meta: Meta<typeof Search> = {
+const meta = preview.meta({
     title: "Designsystemet/Search",
     component: Search,
     args: {
@@ -27,13 +27,11 @@ const meta: Meta<typeof Search> = {
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] },
         children: { control: false, table: { disable: true } }
     }
-};
+});
 
-type Story = StoryObj<typeof Search>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
     args: {
         children: (
             <>
@@ -42,9 +40,9 @@ export const WithIcon: Story = {
             </>
         )
     }
-};
+});
 
-export const WithLabel: Story = {
+export const WithLabel = meta.story({
     args: {
         children: (
             <Field>
@@ -57,6 +55,4 @@ export const WithLabel: Story = {
             </Field>
         )
     }
-};
-
-export default meta;
+});

@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Dropdown } from "./Dropdown";
 
 Dropdown.displayName = "Dropdown";
 
-const meta: Meta<typeof Dropdown> = {
+const meta = preview.meta({
     title: "Designsystemet/Dropdown",
     component: Dropdown,
     args: {
@@ -24,11 +24,9 @@ const meta: Meta<typeof Dropdown> = {
             table: { disable: true }
         }
     }
-};
+});
 
-type Story = StoryObj<typeof Dropdown>;
-
-export const Default: Story = {
+export const Default = meta.story({
     render: (args) => (
         <Dropdown.TriggerContext>
             <Dropdown.Trigger>Dropdown</Dropdown.Trigger>
@@ -54,9 +52,9 @@ export const Default: Story = {
             </Dropdown>
         </Dropdown.TriggerContext>
     )
-};
+});
 
-export const PlacedRight: Story = {
+export const PlacedRight = meta.story({
     args: {
         placement: "right"
     },
@@ -85,6 +83,4 @@ export const PlacedRight: Story = {
             </Dropdown>
         </Dropdown.TriggerContext>
     )
-};
-
-export default meta;
+});

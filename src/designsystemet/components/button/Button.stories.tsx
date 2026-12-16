@@ -1,11 +1,11 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { AddIcon } from "../../../icons";
 import { Button } from "./Button";
 
 Button.displayName = "Button";
 
-const meta: Meta<typeof Button> = {
+const meta = preview.meta({
     title: "Designsystemet/Button",
     component: Button,
     args: {
@@ -18,11 +18,9 @@ const meta: Meta<typeof Button> = {
         icon: { control: { type: "boolean" }, options: [true, false] },
         loading: { control: { type: "boolean" }, options: [true, false] }
     }
-};
+});
 
-type Story = StoryObj<typeof Button>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         variant: "primary",
         "data-color": "aibel-blue",
@@ -30,9 +28,9 @@ export const Default: Story = {
         loading: false,
         "data-size": "md"
     }
-};
+});
 
-export const WithIcon: Story = {
+export const WithIcon = meta.story({
     args: {
         children: (
             <>
@@ -41,21 +39,19 @@ export const WithIcon: Story = {
         ),
         variant: "primary"
     }
-};
+});
 
-export const OnlyIcon: Story = {
+export const OnlyIcon = meta.story({
     args: {
         children: <AddIcon />,
         variant: "secondary",
         icon: true
     }
-};
+});
 
-export const Loading: Story = {
+export const Loading = meta.story({
     args: {
         children: "Button text",
         loading: true
     }
-};
-
-export default meta;
+});

@@ -1,18 +1,17 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Base64ImageDisplay } from "../../../components/image/Base64ImageDisplay";
 import { Avatar } from "./Avatar";
 
 Avatar.displayName = "Avatar";
 
-const meta: Meta<typeof Avatar> = {
+const meta = preview.meta({
     title: "Designsystemet/Avatar",
     component: Avatar,
     args: {
         initials: "FL",
-        "aria-label": "First Last",
         variant: "circle",
-        "data-tooltip": "tooltip",
+        "data-tooltip": "First Last",
         "data-size": "md",
         "data-color": "aibel-blue"
     },
@@ -21,19 +20,17 @@ const meta: Meta<typeof Avatar> = {
         "data-size": { control: { type: "radio" }, options: ["xs", "sm", "md", "lg"] },
         "data-color": { control: { type: "radio" }, options: ["aibel-blue", "aibel-bright-blue", "aibel-green", "aibel-neutral"] }
     }
-};
+});
 
-type Story = StoryObj<typeof Avatar>;
+export const Default = meta.story({});
 
-export const Default: Story = {};
-
-export const Square: Story = {
+export const Square = meta.story({
     args: {
         variant: "square"
     }
-};
+});
 
-export const WithImage: Story = {
+export const WithImage = meta.story({
     args: {
         children: (
             <Base64ImageDisplay
@@ -44,6 +41,4 @@ export const WithImage: Story = {
             />
         )
     }
-};
-
-export default meta;
+});
