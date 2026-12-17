@@ -41,6 +41,8 @@ export { OperationTypeIcon } from "./operation-type/OperationTypeIcon";
 export { PdfIcon } from "./pdf/PdfIcon";
 export { PersonFilledIcon } from "./person-filled/PersonFilledIcon";
 export { PersonIcon } from "./person/PersonIcon";
+export { PinFilledIcon } from "./pin-filled/PinFilledIcon";
+export { PinIcon } from "./pin/PinIcon";
 export { PrintIcon } from "./print/PrintIcon";
 export { RedoIcon } from "./redo/RedoIcon";
 export { ResumeIcon } from "./resume/ResumeIcon";
