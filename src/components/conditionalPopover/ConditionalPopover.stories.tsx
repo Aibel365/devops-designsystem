@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Button } from "../../designsystemet/components/button/Button";
 import { ConditionalPopover } from "./ConditionalPopover";
 
-const meta: Meta<typeof ConditionalPopover> = {
+const meta = preview.meta({
     title: "Components/ConditionalPopover",
     component: ConditionalPopover,
     args: {
@@ -24,15 +24,11 @@ const meta: Meta<typeof ConditionalPopover> = {
             table: { disable: true }
         }
     }
-};
+});
+export const WithPopover = meta.story();
 
-export default meta;
-type Story = StoryObj<typeof ConditionalPopover>;
-
-export const WithPopover: Story = {};
-
-export const WithoutPopover: Story = {
+export const WithoutPopover = meta.story({
     args: {
         condition: false
     }
-};
+});

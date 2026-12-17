@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { WorkPrepIcon } from "./WorkPrepIcon";
 
-const meta: Meta<typeof WorkPrepIcon> = {
+const meta = preview.meta({
     title: "Icons/WorkPrepIcon",
     component: WorkPrepIcon
-};
+});
 
-type Story = StoryObj<typeof WorkPrepIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

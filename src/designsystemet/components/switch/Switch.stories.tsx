@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Switch } from "./Switch";
 
 Switch.displayName = "Switch";
 
-const meta: Meta<typeof Switch> = {
+const meta = preview.meta({
     title: "Designsystemet/Switch",
     component: Switch,
     args: {
@@ -25,37 +25,35 @@ const meta: Meta<typeof Switch> = {
         "data-color": { control: { type: "radio" }, options: ["aibel-blue", "aibel-bright-blue", "aibel-green", "aibel-neutral"] },
         variant: { control: { type: "select" }, options: ["outline"] }
     }
-};
+});
 
-type Story = StoryObj<typeof Switch>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const Disabled: StoryObj<typeof Switch> = {
+export const Disabled = meta.story({
     args: {
         disabled: true
     }
-};
+});
 
-export const WithDescription: StoryObj<typeof Switch> = {
+export const WithDescription = meta.story({
     args: {
         description: "Switch Description"
     }
-};
+});
 
-export const Checked: StoryObj<typeof Switch> = {
+export const Checked = meta.story({
     args: {
         checked: true
     }
-};
+});
 
-export const AlignedToTheEnd: StoryObj<typeof Switch> = {
+export const AlignedToTheEnd = meta.story({
     args: {
         position: "end"
     }
-};
+});
 
-export const Grouped: StoryObj<typeof Switch> = {
+export const Grouped = meta.story({
     render: (args) => {
         const { children } = args;
         return (
@@ -77,12 +75,10 @@ export const Grouped: StoryObj<typeof Switch> = {
             </div>
         );
     }
-};
+});
 
-export const Outline: StoryObj<typeof Switch> = {
+export const Outline = meta.story({
     args: {
         variant: "outline"
     }
-};
-
-export default meta;
+});

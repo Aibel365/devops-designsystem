@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { GroupByIcon } from "./GroupByIcon";
 
-const meta: Meta<typeof GroupByIcon> = {
+const meta = preview.meta({
     title: "Icons/GroupByIcon",
     component: GroupByIcon
-};
+});
 
-type Story = StoryObj<typeof GroupByIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { CalendarMonthIcon } from "./CalendarMonthIcon";
 
-const meta: Meta<typeof CalendarMonthIcon> = {
+const meta = preview.meta({
     title: "Icons/CalendarMonthIcon",
     component: CalendarMonthIcon
-};
+});
 
-type Story = StoryObj<typeof CalendarMonthIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

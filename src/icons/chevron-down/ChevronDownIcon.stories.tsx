@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ChevronDownIcon } from "./ChevronDownIcon";
 
-const meta: Meta<typeof ChevronDownIcon> = {
+const meta = preview.meta({
     title: "Icons/ChevronDownIcon",
     component: ChevronDownIcon
-};
+});
 
-type Story = StoryObj<typeof ChevronDownIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

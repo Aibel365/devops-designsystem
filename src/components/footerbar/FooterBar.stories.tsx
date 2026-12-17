@@ -1,43 +1,39 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { FooterBar } from "./FooterBar";
 
 const handleBackClick = () => {
     alert("Back navigation triggered");
 };
 
-const meta: Meta<typeof FooterBar> = {
+const meta = preview.meta({
     title: "Components/FooterBar",
     component: FooterBar
-};
+});
 
-type Story = StoryObj<typeof FooterBar>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         onBackClick: handleBackClick
     }
-};
+});
 
-export const WithCenteredContent: Story = {
+export const WithCenteredContent = meta.story({
     args: {
-        ...Default.args,
+        ...Default.input.args,
         centeredContent: "Custom content"
     }
-};
+});
 
-export const WithRightContent: Story = {
+export const WithRightContent = meta.story({
     args: {
-        ...Default.args,
+        ...Default.input.args,
         rightContent: <p>Custom content</p>
     }
-};
+});
 
-export const WithCenteredAndRightContent: Story = {
+export const WithCenteredAndRightContent = meta.story({
     args: {
-        ...Default.args,
+        ...Default.input.args,
         centeredContent: <p>Centered content</p>,
         rightContent: <p>Right content</p>
     }
-};
-
-export default meta;
+});

@@ -1,7 +1,7 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Paragraph } from "./Paragraph";
 
-const meta: Meta<typeof Paragraph> = {
+const meta = preview.meta({
     title: "Designsystemet/Typography/Paragraph",
     component: Paragraph,
     args: {
@@ -17,13 +17,11 @@ const meta: Meta<typeof Paragraph> = {
         variant: { control: "inline-radio", options: ["long", "default", "short"], description: "Paragraph line spacing" },
         asChild: { control: "boolean" }
     }
-};
+});
 
-type Story = StoryObj<typeof Paragraph>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const Sizes: Story = {
+export const Sizes = meta.story({
     parameters: {
         controls: {
             disable: true
@@ -38,6 +36,4 @@ export const Sizes: Story = {
             <Paragraph data-size="xl">This is a xl paragraph</Paragraph>
         </>
     )
-};
-
-export default meta;
+});

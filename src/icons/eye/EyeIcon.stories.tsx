@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { EyeIcon } from "./EyeIcon";
 
-const meta: Meta<typeof EyeIcon> = {
+const meta = preview.meta({
     title: "Icons/EyeIcon",
     component: EyeIcon
-};
+});
 
-type Story = StoryObj<typeof EyeIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

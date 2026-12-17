@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { AibelLogo } from "./AibelLogo";
 
-const meta: Meta<typeof AibelLogo> = {
+const meta = preview.meta({
     title: "Components/Logo",
     component: AibelLogo
-};
+});
 
-type Story = StoryObj<typeof AibelLogo>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

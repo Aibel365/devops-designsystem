@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { AttachmentIcon } from "./AttachmentIcon";
 
-const meta: Meta<typeof AttachmentIcon> = {
+const meta = preview.meta({
     title: "Icons/AttachmentIcon",
     component: AttachmentIcon
-};
+});
 
-type Story = StoryObj<typeof AttachmentIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

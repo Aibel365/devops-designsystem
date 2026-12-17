@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { BarcodeScannerIcon } from "./BarcodeScanner";
 
-const meta: Meta<typeof BarcodeScannerIcon> = {
+const meta = preview.meta({
     title: "Icons/BarcodeScannerIcon",
     component: BarcodeScannerIcon
-};
+});
 
-type Story = StoryObj<typeof BarcodeScannerIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { HubAppsIcon } from "./HubAppsIcon";
 
-const meta: Meta<typeof HubAppsIcon> = {
+const meta = preview.meta({
     title: "Icons/HubAppsIcon",
     component: HubAppsIcon
-};
+});
 
-type Story = StoryObj<typeof HubAppsIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

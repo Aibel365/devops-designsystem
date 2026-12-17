@@ -1,9 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Popover } from "./Popover";
 
 Popover.displayName = "Popover";
 
-const meta: Meta<typeof Popover> = {
+const meta = preview.meta({
     title: "Designsystemet/Popover",
     component: Popover,
     args: {
@@ -22,20 +22,18 @@ const meta: Meta<typeof Popover> = {
         onOpen: {},
         onClose: {}
     }
-};
+});
 
-type Story = StoryObj<typeof Popover>;
-
-export const Default: Story = {
+export const Default = meta.story({
     render: (args) => (
         <Popover.TriggerContext>
             <Popover.Trigger>Open popover</Popover.Trigger>
             <Popover {...args}>The popover provides a short message that can be easily communicated to the user.</Popover>
         </Popover.TriggerContext>
     )
-};
+});
 
-export const TintedOnTheRight: Story = {
+export const TintedOnTheRight = meta.story({
     args: {
         variant: "tinted",
         placement: "right"
@@ -46,5 +44,4 @@ export const TintedOnTheRight: Story = {
             <Popover {...args}>The popover provides a short message that can be easily communicated to the user.</Popover>
         </Popover.TriggerContext>
     )
-};
-export default meta;
+});

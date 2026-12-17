@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { ToggleGroup } from "./ToggleGroup";
 
 ToggleGroup.displayName = "ToggleGroup";
 
-const meta: Meta<typeof ToggleGroup> = {
+const meta = preview.meta({
     title: "Designsystemet/ToggleGroup",
     component: ToggleGroup,
     args: {
@@ -30,22 +30,18 @@ const meta: Meta<typeof ToggleGroup> = {
         value: { control: { type: "text" } },
         onChange: { control: { type: "text" } }
     }
-};
+});
 
-type Story = StoryObj<typeof ToggleGroup>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const Variant: Story = {
+export const Variant = meta.story({
     args: {
         variant: "secondary"
     }
-};
+});
 
-export const Controlled: Story = {
+export const Controlled = meta.story({
     args: {
         value: "inbox"
     }
-};
-
-export default meta;
+});

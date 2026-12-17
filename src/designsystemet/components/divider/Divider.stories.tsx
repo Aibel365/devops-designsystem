@@ -1,15 +1,13 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Divider } from "./Divider";
 import { Paragraph } from "../typography/paragraph/Paragraph";
 
-const meta: Meta<typeof Divider> = {
+const meta = preview.meta({
     title: "Designsystemet/Divider",
     component: Divider
-};
+});
 
-type Story = StoryObj<typeof Divider>;
-
-export const Default: Story = {
+export const Default = meta.story({
     render: () => (
         <>
             <Paragraph>Above the Divider</Paragraph>
@@ -17,5 +15,4 @@ export const Default: Story = {
             <Paragraph>Below the Divider</Paragraph>
         </>
     )
-};
-export default meta;
+});

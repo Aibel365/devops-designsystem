@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { ArrowForwardIcon } from "./ArrowForwardIcon";
 
-const meta: Meta<typeof ArrowForwardIcon> = {
+const meta = preview.meta({
     title: "Icons/ArrowForwardIcon",
     component: ArrowForwardIcon
-};
+});
 
-type Story = StoryObj<typeof ArrowForwardIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();

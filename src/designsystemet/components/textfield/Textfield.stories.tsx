@@ -1,12 +1,14 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
+import type { ComponentType } from "react";
 
-import { Textfield } from "./Textfield";
+import { Textfield, type TextfieldProps } from "./Textfield";
 
 Textfield.displayName = "Textfield";
 
-const meta: Meta<typeof Textfield> = {
+const meta = preview.meta({
     title: "Designsystemet/Textfield",
-    component: Textfield,
+    // Narrowed to the input variant: arg inference collapses the input/textarea union, making input-only props like `size` undefined
+    component: Textfield as ComponentType<Extract<TextfieldProps, { multiline?: false }>>,
     args: {
         label: "Label",
         disabled: false,
@@ -35,32 +37,28 @@ const meta: Meta<typeof Textfield> = {
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] },
         "data-indeterminate": { control: { type: "boolean" } }
     }
-};
+});
 
-type Story = StoryObj<typeof Textfield>;
-
-export const Default: Story = {};
-export const Affix: Story = {
+export const Default = meta.story();
+export const Affix = meta.story({
     args: {
         prefix: "prefix",
         suffix: "suffix"
     }
-};
-export const Counter: Story = {
+});
+export const Counter = meta.story({
     args: {
         counter: 2,
         value: "Helloo"
     }
-};
-export const Required: Story = {
+});
+export const Required = meta.story({
     args: {
         required: true
     }
-};
-export const Error: Story = {
+});
+export const Error = meta.story({
     args: {
         error: "Cannot be empty!"
     }
-};
-
-export default meta;
+});

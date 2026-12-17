@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Radio } from "./Radio";
 
-const meta: Meta<typeof Radio> = {
+const meta = preview.meta({
     title: "Designsystemet/Radio",
     component: Radio,
     args: {
@@ -26,31 +26,29 @@ const meta: Meta<typeof Radio> = {
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] },
         variant: { control: { type: "select" }, options: ["outline"] }
     }
-};
+});
 
-type Story = StoryObj<typeof Radio>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const ReadOnly: Story = {
+export const ReadOnly = meta.story({
     args: {
         readOnly: true
     }
-};
+});
 
-export const Disabled: Story = {
+export const Disabled = meta.story({
     args: {
         disabled: true
     }
-};
+});
 
-export const Error: Story = {
+export const Error = meta.story({
     args: {
         error: "Error on this field"
     }
-};
+});
 
-export const Inline: Story = {
+export const Inline = meta.story({
     render: () => (
         <div className="ads:flex ads:flex-wrap ads:gap-6">
             <Radio
@@ -63,12 +61,10 @@ export const Inline: Story = {
             />
         </div>
     )
-};
+});
 
-export const Outline: Story = {
+export const Outline = meta.story({
     args: {
         variant: "outline"
     }
-};
-
-export default meta;
+});

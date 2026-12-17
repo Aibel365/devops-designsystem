@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Field } from "../field/Field";
 import { Label } from "../typography/label/Label";
@@ -8,7 +8,7 @@ EXPERIMENTAL_Suggestion.displayName = "Suggestion";
 Field.displayName = "Field";
 Label.displayName = "Label";
 
-const meta: Meta<typeof EXPERIMENTAL_Suggestion> = {
+const meta = preview.meta({
     title: "Designsystemet/Suggestion",
     component: EXPERIMENTAL_Suggestion,
     args: {
@@ -49,11 +49,9 @@ const meta: Meta<typeof EXPERIMENTAL_Suggestion> = {
         renderSelected: { control: false, description: "Change how the selected options are rendered inside the `Chip`." },
         onSelectCapture: { control: false }
     }
-};
+});
 
-type Story = StoryObj<typeof EXPERIMENTAL_Suggestion>;
-
-export const Default: Story = {
+export const Default = meta.story({
     render: (args) => {
         const { children, ...restArgs } = args;
         return (
@@ -63,9 +61,9 @@ export const Default: Story = {
             </Field>
         );
     }
-};
+});
 
-export const Multiple: Story = {
+export const Multiple = meta.story({
     args: {
         multiple: true
     },
@@ -78,9 +76,9 @@ export const Multiple: Story = {
             </Field>
         );
     }
-};
+});
 
-export const DefaultSelected: Story = {
+export const DefaultSelected = meta.story({
     args: {
         selected: ["Oslo"]
     },
@@ -93,6 +91,4 @@ export const DefaultSelected: Story = {
             </Field>
         );
     }
-};
-
-export default meta;
+});

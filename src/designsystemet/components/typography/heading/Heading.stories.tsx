@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Heading } from "./Heading";
 
-const meta: Meta<typeof Heading> = {
+const meta = preview.meta({
     title: "Designsystemet/Typography/Heading",
     component: Heading,
     args: {
@@ -16,13 +16,11 @@ const meta: Meta<typeof Heading> = {
         asChild: { control: { type: "boolean" }, options: [true, false] },
         "data-size": { control: { type: "radio" }, options: ["2xs", "xs", "sm", "md", "lg", "xl", "2xl", undefined] }
     }
-};
+});
 
-type Story = StoryObj<typeof Heading>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const DifferentSizes: Story = {
+export const DifferentSizes = meta.story({
     render: () => (
         <>
             <Heading data-size="2xl">This is a 2xl heading</Heading>
@@ -35,6 +33,4 @@ export const DifferentSizes: Story = {
             <Heading data-size="2xs">This is a 2xs heading</Heading>
         </>
     )
-};
-
-export default meta;
+});

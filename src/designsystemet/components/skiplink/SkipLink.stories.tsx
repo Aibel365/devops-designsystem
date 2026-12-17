@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { SkipLink } from "./SkipLink";
 import { Paragraph } from "../typography/paragraph/Paragraph";
@@ -6,7 +6,7 @@ import { Paragraph } from "../typography/paragraph/Paragraph";
 Paragraph.displayName = "Paragraph";
 SkipLink.displayName = "SkipLink";
 
-const meta: Meta<typeof SkipLink> = {
+const meta = preview.meta({
     title: "Designsystemet/SkipLink",
     component: SkipLink,
     args: {
@@ -21,16 +21,12 @@ const meta: Meta<typeof SkipLink> = {
         children: { control: false },
         href: { control: false }
     }
-};
+});
 
-type Story = StoryObj<typeof SkipLink>;
-
-export const Default: Story = {
+export const Default = meta.story({
     render: (args) => (
         <Paragraph>
             To reveal the SkipLink, tab into this example, or click inside the example and press <kbd>Tab</kbd>.<SkipLink {...args} />
         </Paragraph>
     )
-};
-
-export default meta;
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Heading } from "../typography/heading/Heading";
 import { Paragraph } from "../typography/paragraph/Paragraph";
@@ -6,7 +6,7 @@ import { Alert } from "./Alert";
 
 Alert.displayName = "Alert";
 
-const meta: Meta<typeof Alert> = {
+const meta = preview.meta({
     title: "Designsystemet/Alert",
     component: Alert,
     args: {
@@ -23,35 +23,33 @@ const meta: Meta<typeof Alert> = {
             options: ["sm", "md", "lg"]
         }
     }
-};
+});
 
-type Story = StoryObj<typeof Alert>;
-
-export const Info: Story = {
+export const Info = meta.story({
     args: {
         "data-color": "info"
     }
-};
+});
 
-export const Success: Story = {
+export const Success = meta.story({
     args: {
         "data-color": "success"
     }
-};
+});
 
-export const Warning: Story = {
+export const Warning = meta.story({
     args: {
         "data-color": "warning"
     }
-};
+});
 
-export const Danger: Story = {
+export const Danger = meta.story({
     args: {
         "data-color": "danger"
     }
-};
+});
 
-export const WithHeading: Story = {
+export const WithHeading = meta.story({
     render: () => (
         <Alert data-color="info">
             <Heading
@@ -66,6 +64,4 @@ export const WithHeading: Story = {
             <Paragraph>There are long queues for passport appointments at the moment, so it is a good idea to book well before you travel.</Paragraph>
         </Alert>
     )
-};
-
-export default meta;
+});

@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Table } from "./Table";
 
 Table.displayName = "Table";
 
-const meta: Meta<typeof Table> = {
+const meta = preview.meta({
     title: "Designsystemet/Table",
     component: Table,
     args: {
@@ -65,22 +65,18 @@ const meta: Meta<typeof Table> = {
         "data-color": { control: { type: "radio" }, options: ["aibel-blue", "aibel-bright-blue", "aibel-green", "aibel-neutral"] },
         children: { control: false, table: { disable: true } }
     }
-};
+});
 
-type Story = StoryObj<typeof Table>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const Zebra: Story = {
+export const Zebra = meta.story({
     args: {
         zebra: true
     }
-};
+});
 
-export const Border: Story = {
+export const Border = meta.story({
     args: {
         border: true
     }
-};
-
-export default meta;
+});

@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Field } from "./Field";
 import { Label } from "../typography/label/Label";
@@ -10,7 +10,7 @@ Label.displayName = "Label";
 Input.displayName = "Input";
 ValidationMessage.displayName = "ValidationMessage";
 
-const meta: Meta<typeof Field> = {
+const meta = preview.meta({
     title: "Designsystemet/Field",
     component: Field,
     args: {
@@ -35,13 +35,11 @@ const meta: Meta<typeof Field> = {
             table: { disable: true }
         }
     }
-};
+});
 
-type Story = StoryObj<typeof Field>;
+export const Default = meta.story();
 
-export const Default: Story = {};
-
-export const Affix: Story = {
+export const Affix = meta.story({
     args: {
         children: (
             <>
@@ -54,9 +52,9 @@ export const Affix: Story = {
             </>
         )
     }
-};
+});
 
-export const Position: Story = {
+export const Position = meta.story({
     args: {
         children: (
             <>
@@ -68,6 +66,4 @@ export const Position: Story = {
             </>
         )
     }
-};
-
-export default meta;
+});

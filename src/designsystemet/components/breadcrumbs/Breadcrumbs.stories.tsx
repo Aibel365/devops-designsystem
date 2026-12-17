@@ -1,10 +1,10 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Breadcrumbs } from "./Breadcrumbs";
 
 Breadcrumbs.displayName = "Breadcrumbs";
 
-const meta: Meta<typeof Breadcrumbs> = {
+const meta = preview.meta({
     title: "Designsystemet/Breadcrumbs",
     component: Breadcrumbs,
     args: { "data-size": "md", "data-color": "aibel-blue" },
@@ -16,11 +16,9 @@ const meta: Meta<typeof Breadcrumbs> = {
             table: { disable: true }
         }
     }
-};
+});
 
-type Story = StoryObj<typeof Breadcrumbs>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         children: (
             <>
@@ -47,6 +45,4 @@ export const Default: Story = {
             </>
         )
     }
-};
-
-export default meta;
+});

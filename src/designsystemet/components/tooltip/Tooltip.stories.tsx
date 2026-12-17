@@ -1,8 +1,8 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { Tooltip } from "./Tooltip";
 import { Button } from "../button/Button";
 
-const meta: Meta<typeof Tooltip> = {
+const meta = preview.meta({
     title: "Designsystemet/Tooltip",
     component: Tooltip,
     args: {
@@ -15,23 +15,19 @@ const meta: Meta<typeof Tooltip> = {
             options: ["top", "right", "bottom", "left"]
         }
     }
-};
+});
+export const Default = meta.story();
 
-export default meta;
-type Story = StoryObj<typeof Tooltip>;
-
-export const Default: Story = {};
-
-export const PlacementRight: Story = {
+export const PlacementRight = meta.story({
     args: {
         placement: "right",
         content: "Tooltip on the right!"
     }
-};
+});
 
-export const PlacementBottom: Story = {
+export const PlacementBottom = meta.story({
     args: {
         placement: "bottom",
         content: "Tooltip on the bottom!"
     }
-};
+});

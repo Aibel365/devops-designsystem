@@ -1,4 +1,4 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 
 import { Card } from "./Card";
 import { Heading } from "../typography/heading/Heading";
@@ -9,7 +9,7 @@ Card.displayName = "Card";
 Heading.displayName = "Heading";
 Paragraph.displayName = "Paragraph";
 
-const meta: Meta<typeof Card> = {
+const meta = preview.meta({
     title: "Designsystemet/Card",
     component: Card,
     args: {
@@ -20,20 +20,18 @@ const meta: Meta<typeof Card> = {
         variant: { control: { type: "radio" }, options: ["default", "tinted"] },
         "data-size": { control: { type: "radio" }, options: ["sm", "md", "lg"] }
     }
-};
+});
 
-type Story = StoryObj<typeof Card>;
-
-export const Default: Story = {
+export const Default = meta.story({
     args: {
         children: "Card text",
         "data-color": "aibel-blue",
         variant: "default",
         "data-size": "md"
     }
-};
+});
 
-export const CardAsButtonWithBlocks: Story = {
+export const CardAsButtonWithBlocks = meta.story({
     args: {
         children: (
             <button type="button">
@@ -47,9 +45,9 @@ export const CardAsButtonWithBlocks: Story = {
         ),
         asChild: true
     }
-};
+});
 
-export const CardWithImage: Story = {
+export const CardWithImage = meta.story({
     args: {
         children: (
             <>
@@ -68,6 +66,4 @@ export const CardWithImage: Story = {
             </>
         )
     }
-};
-
-export default meta;
+});

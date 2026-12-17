@@ -1,13 +1,9 @@
-import type { Meta, StoryObj } from "@storybook/react-vite";
+import preview from "#.storybook/preview";
 import { AddIcon } from "./AddIcon";
 
-const meta: Meta<typeof AddIcon> = {
+const meta = preview.meta({
     title: "Icons/AddIcon",
     component: AddIcon
-};
+});
 
-type Story = StoryObj<typeof AddIcon>;
-
-export const Default: Story = {};
-
-export default meta;
+export const Default = meta.story();
